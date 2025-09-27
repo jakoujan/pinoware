@@ -1,0 +1,93 @@
+<h2 mat-dialog-title>Historial de movimientos de inventario</h2>
+<div class="movements" [ngClass]="{'movements-hide': showEvidence}">
+  <div class="filters search-bar">
+    <mat-form-field class="input-full-width searchable-input">
+      <mat-date-range-input [rangePicker]="picker">
+        <input matStartDate placeholder="Fecha inicial" [(ngModel)]="filter.startDate">
+        <input matEndDate placeholder="Fecha final" [(ngModel)]="filter.endDate">
+      </mat-date-range-input>
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-date-range-picker #picker></mat-date-range-picker>
+    </mat-form-field>
+    <mat-form-field class="input-full-width searchable-input">
+      <mat-select matNativeControl placeholder="Usuario" [(ngModel)]="filter.entity.userId">
+        <mat-option *ngFor="let user of users" [value]="user.id">
+          {{ user.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field class="input-full-width searchable-input">
+      <mat-select matNativeControl placeholder="Transacción" [(ngModel)]="filter.entity.movementType">
+        <mat-option *ngFor="let transaction of transactions" [value]="transaction.id">
+          {{ transaction.description }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-icon-button aria-labelledby="Busqueda" (click)="setFilter()">
+      <mat-icon>search</mat-icon>
+    </button>
+    <button mat-icon-button class="search-button" aria-labelledby="Limpar" (click)="cleanFilter()">
+      <mat-icon>cleaning_services</mat-icon>
+    </button>
+  </div>
+  <mat-dialog-content class="sep-bottom-20 ">
+    <table mat-table [dataSource]="movements" class="full-width-table">
+      <ng-container matColumnDef="movementDate">
+        <th mat-header-cell *matHeaderCellDef>Fecha</th>
+        <td mat-cell *matCellDef="let row"> {{row.movementDate | date: 'dd/MM/YYYY HH:mm'}} </td>
+      </ng-container>
+      <ng-container matColumnDef="ticket">
+        <th mat-header-cell *matHeaderCellDef> Ticket </th>
+        <td mat-cell *matCellDef="let row"> {{ row.ticketId | folio }} </td>
+      </ng-container>
+      <ng-container matColumnDef="currentStock">
+        <th mat-header-cell *matHeaderCellDef> Inventario actual </th>
+        <td mat-cell *matCellDef="let row"> {{row.currentStock | number}} </td>
+      </ng-container>
+      <ng-container matColumnDef="quantity">
+        <th mat-header-cell *matHeaderCellDef> Cantidad </th>
+        <td mat-cell *matCellDef="let row"> {{row.quantity | number}} </td>
+      </ng-container>
+      <ng-container matColumnDef="movementType">
+        <th mat-header-cell *matHeaderCellDef> Transacción </th>
+        <td mat-cell *matCellDef="let row"> {{row.movementType | transaction }} </td>
+      </ng-container>
+      <ng-container matColumnDef="user">
+        <th mat-header-cell *matHeaderCellDef> Usuario </th>
+        <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+      </ng-container>
+      <ng-container matColumnDef="evidence">
+        <th mat-header-cell *matHeaderCellDef> Evidencia </th>
+        <td mat-cell *matCellDef="let row"> <button *ngIf="row.imageNumber" mat-icon-button
+            (click)="showEvidences(row)">
+            <mat-icon>perm_media</mat-icon>
+          </button></td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    <mat-paginator class="sticky-paginator" #paginator [length]="records" [pageIndex]="filter.page"
+      [pageSize]="filter.rows" [pageSizeOptions]="[20, 50, 100, 200]" (page)="pageChangeEvent($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+  </mat-dialog-content>
+</div>
+<div class="images" [ngClass]="{'images-show': showEvidence}">
+  <button mat-icon-button class="close-button" (click)="closeImages()"><mat-icon>close</mat-icon></button>
+  <mat-dialog-content>
+    <!--mat-carousel timings="250ms ease-in" [autoplay]="false" interval="5000" color="accent" maxWidth="100%"
+      proportion="68" [slides]="images.length" [loop]="false" [hideArrows]="images.length <= 1"
+      [hideIndicators]="true" [useKeyboard]="true" [useMouseWheel]="false" orientation="ltr">
+      <mat-carousel-slide #matCarouselSlide *ngFor="let image of images; let i = index" overlayColor="#00000040"
+        [hideOverlay]="false">
+        <div class="image-container">
+          <img src="data:image/png;base64,{{image}}" alt="" class="camera-evidence">
+        </div>
+      </mat-carousel-slide>
+    </mat-carousel-->
+  </mat-dialog-content>
+</div>
+<mat-dialog-actions align="end">
+  <button mat-flat-button color="primary" class="sep-right-10" (click)="export()">Exportar</button>
+  <button mat-flat-button (click)="close()">Cerrar</button>
+</mat-dialog-actions>

@@ -1,0 +1,78 @@
+.form {
+    flex: 2;
+    .card {
+        margin: 20px 0 20px 30px;
+    }
+}
+.mat-radio-button ~ .mat-radio-button {
+    margin-left: 16px;
+}
+
+.content {
+    padding: 5px 20px;
+    height: 450px;
+}
+
+.summary {
+    .card {
+      margin: 20px 30px 20px 0;
+    }
+    .image-container {
+      width: 100%;
+      .camera-evidence {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+.right-align {
+    text-align: right;
+}
+
+input.right-align::-webkit-outer-spin-button,
+input.right-align::-webkit-inner-spin-button {
+    display: none;
+}
+
+input.right-align {
+    -moz-appearance: textfield;
+}
+
+input.size-25 {
+    font-size: 25px;
+}
+
+input.size-35 {
+    font-size: 35px;
+}
+
+.payments {
+    margin-top: 20px;
+    p.total-to-pay {
+        font-size: 20px;
+        margin-bottom: 40px;
+    }
+
+    div.payment, div.payment-title, div.payment-form {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between; 
+        div {
+            flex-basis: 25%;
+        } 
+        
+        div.field {
+            padding-right: 10px;
+        }
+
+        div.title {
+            text-align: left;
+        }
+
+        div.options {
+            flex-basis: 5%;
+            text-align: right;
+        }
+    }
+}

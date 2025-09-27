@@ -1,0 +1,25 @@
+.horizontal-list {
+    display: flex;
+    flex-direction: row;
+    .port-card {
+        flex: 1 1 0;
+        max-width: 370px;
+    }
+}
+
+.port-data {
+    display: flex;
+    flex-direction: row;
+    div {
+        flex: 1 1 0;
+    }
+    div.port-icon {
+        margin-right: 30px;
+        .icon {
+            font-size: 35px;
+        }
+    }
+    div.actions {
+        margin-left: 30px;
+    }
+}

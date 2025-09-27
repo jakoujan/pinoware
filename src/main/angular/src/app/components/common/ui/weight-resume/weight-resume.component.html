@@ -1,0 +1,36 @@
+<ng-container>
+    <div class="resume">
+        <div class="row">
+            <div class="col">
+                <p class="label">Tipo de pesaje</p>
+                <p class="data">{{ ticket.status | status }}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" *ngIf="ticket.inputDate">
+                <p class="label">Fecha y hora de primera pesada</p>
+                <p class="data">{{ticket.inputDate | date: 'dd/MM/yyyy HH:mm'}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" *ngIf="ticket.tareWeight">
+                <p class="label">Peso tara</p>
+                <p class="data">{{ticket.tareWeight}}</p>
+            </div>
+            <div class="col" *ngIf="ticket.grossWeight">
+                <p class="label">Peso bruto</p>
+                <p class="data">{{ticket.grossWeight}}</p>
+            </div>
+            <div class="col" *ngIf="ticket.netWeight">
+                <p class="label">Peso neto</p>
+                <p class="data">{{ticket.netWeight}}</p>
+            </div>
+        </div>
+        <div class="row" *ngIf="ticket.applyAdjust">
+            <div class="col">
+                <p class="label">Ajuste</p>
+                <p class="data">{{ticket.adjust}} {{ ticket.adjustType| adjustType}}</p>
+            </div>
+        </div>
+    </div>
+</ng-container>

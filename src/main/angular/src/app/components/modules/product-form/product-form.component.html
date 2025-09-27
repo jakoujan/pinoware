@@ -1,0 +1,57 @@
+<h2 mat-dialog-title>Datos de producto</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" novalidate>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Descripción corta" formControlName="shortDescription">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.shortDescription"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Descripción larga" formControlName="largeDescription">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.largeDescription"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Precio de venta" formControlName="salePrice">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.salePrice"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Precio de compra" formControlName="purchasePrice">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.purchasePrice"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Observaciones" formControlName="observations">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.observations"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="sep-right-10" (click)="close()">Cancelar</button>
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

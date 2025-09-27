@@ -1,0 +1,128 @@
+@use '@angular/material'as mat;
+
+@font-face {
+  font-family: "Mulish";
+  src: local("Mulish"), url(./assets/fonts/mulish/Mulish-Regular.ttf) format("truetype");
+}
+
+$custom-typography: mat.define-typography-config($font-family: '"Mulish", sans-serif;',
+);
+// TODO(v15): As of v15 mat.core no longer includes default typography styles.
+//  The following line adds:
+//    1. Default typography styles for all components
+//    2. Styles for typography hierarchy classes (e.g. .mat-headline-1)
+//  If you specify typography styles for the components you use elsewhere, you should delete this line.
+//  If you don't need the default component typographies but still want the hierarchy styles,
+//  you can delete this line and instead use:
+//    `@include mat.typography-hierarchy($custom-typography);`
+@include mat.all-component-typographies($custom-typography);
+@include mat.core();
+
+$color-theme: (50 : #eaf0e4,
+  100 : #cbd9bb,
+  200 : #a9bf8e,
+  300 : #87a561,
+  400 : #6d923f,
+  500 : #537f1d,
+  600 : #4c771a,
+  700 : #426c15,
+  800 : #396211,
+  900 : #294f0a,
+  A100 : #b6ff85,
+  A200 : #97ff52,
+  A400 : #78ff1f,
+  A700 : #69ff05,
+  contrast: (50 : #000000,
+    100 : #000000,
+    200 : #000000,
+    300 : #000000,
+    400 : #ffffff,
+    500 : #ffffff,
+    600 : #ffffff,
+    700 : #ffffff,
+    800 : #ffffff,
+    900 : #ffffff,
+    A100 : #000000,
+    A200 : #000000,
+    A400 : #000000,
+    A700 : #000000,
+  ),
+);
+
+$color-theme-accent: (50 : #f1f8e9,
+  100 : #dcecc8,
+  200 : #c5e0a4,
+  300 : #add480,
+  400 : #9cca64,
+  500 : #8ac149,
+  600 : #82bb42,
+  700 : #77b339,
+  800 : #6dab31,
+  900 : #5a9e21,
+  A100 : #eaffda,
+  A200 : #ccffa7,
+  A400 : #afff74,
+  A700 : #a1ff5a,
+  contrast: (50 : #000000,
+    100 : #000000,
+    200 : #000000,
+    300 : #000000,
+    400 : #000000,
+    500 : #000000,
+    600 : #000000,
+    700 : #000000,
+    800 : #000000,
+    900 : #ffffff,
+    A100 : #000000,
+    A200 : #000000,
+    A400 : #000000,
+    A700 : #000000,
+  ),
+);
+
+$color-theme-warning: (50: #f9e0e0,
+  100: #f0b3b3,
+  200: #e68080,
+  300: #db4d4d,
+  400: #d42626,
+  500: #cc0000,
+  600: #c70000,
+  700: #c00000,
+  800: #b90000,
+  900: #ad0000,
+  A100: #ffd7d7,
+  A200: #ffa4a4,
+  A400: #ff7171,
+  A700: #ff5858,
+  contrast: (50: #000000,
+    100: #000000,
+    200: #000000,
+    300: #ffffff,
+    400: #ffffff,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #000000,
+    A200: #000000,
+    A400: #000000,
+    A700: #000000,
+  ),
+);
+
+$theme-app-primary: mat.define-palette($color-theme);
+$theme-app-accent: mat.define-palette($color-theme-accent);
+
+// The warn palette is optional (defaults to red).
+$theme-app-warn: mat.define-palette($color-theme-warning);
+
+// Create the theme object (a Sass map containing all of the palettes).
+$theme-app-theme: mat.define-light-theme($theme-app-primary,
+  $theme-app-accent,
+  $theme-app-warn);
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include mat.all-component-themes($theme-app-theme);

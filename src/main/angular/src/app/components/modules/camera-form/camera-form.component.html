@@ -1,0 +1,72 @@
+<h2 mat-dialog-title>Datos de la cámara</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" novalidate>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Descripción" formControlName="description">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.description"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-select matNativeControl placeholder="Bascula" formControlName="port" [compareWith]="compare">
+                        <mat-option *ngFor="let port of ports" [value]="port">
+                            {{ port.description }}</mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.port"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Host" formControlName="host">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.host"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="URL" formControlName="url">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.url"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Usuario" formControlName="username">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.username"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input type="password" matInput placeholder="Password" formControlName="password">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.password"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="sep-right-10" (click)="close()">Cancelar</button>
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

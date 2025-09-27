@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="32px"
+   height="32px"
+   id="svg2985"
+   version="1.1"
+   inkscape:version="0.92.5 (2060ec1f9f, 2020-04-08)"
+   inkscape:export-filename="C:\Users\Edgar\Documents\spc projects\mcontrols\src\main\resources\icons\cash_register.png"
+   inkscape:export-xdpi="90"
+   inkscape:export-ydpi="90"
+   sodipodi:docname="cash.svg">
+  <defs
+     id="defs2987" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#000000"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="22.395603"
+     inkscape:cx="10.470516"
+     inkscape:cy="15.468892"
+     inkscape:current-layer="g5540"
+     showgrid="true"
+     inkscape:grid-bbox="true"
+     inkscape:document-units="px"
+     inkscape:window-width="1920"
+     inkscape:window-height="1004"
+     inkscape:window-x="1366"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata2990">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     id="layer1"
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer">
+    <g
+       id="g4294"
+       transform="matrix(0.22741932,0,0,0.22741932,-8.3277828,-0.27820402)">
+      <g
+         id="g5540"
+         transform="matrix(0.63170403,0,0,0.63170403,40.416779,0.97315138)"
+         style="fill:#d2d2d2;fill-opacity:1">
+        <path
+           style="opacity:1;fill:none;fill-opacity:1;stroke:#fffffe;stroke-width:18.7124176;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+           d="M 5.7495971,22.269815 H 112.72645 V 158.86412 l -40.226663,0.44165 C 66.152348,124.22038 19.099408,131.5967 17.243042,158.86412 H 5.7495971 Z"
+           id="rect832"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="ccccccc" />
+        <circle
+           style="opacity:1;fill:none;fill-opacity:1;stroke:#fffffa;stroke-width:18.7124176;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+           id="path838"
+           cx="45.313354"
+           cy="163.06345"
+           r="27.186262" />
+        <path
+           style="fill:none;stroke:#ffffff;stroke-width:18.7124176;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           d="m 112.72653,158.86412 h 19.89242 c 2.44347,-36.65902 53.05765,-25.96411 53.04634,0 h 19.45035 V 103.16534 L 176.78783,54.100039 h -64.50329 z"
+           id="path834"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="cccccccc" />
+        <circle
+           style="opacity:1;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:18.7124176;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+           id="path838-4"
+           cx="159.142"
+           cy="164.16853"
+           r="27.186262" />
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+.products {
+  margin-top: 20px;
+  p.total-to-pay {
+    font-size: 20px;
+    margin-bottom: 40px;
+  }
+
+  div.product,
+  div.product-title,
+  div.product-form {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    div {
+      flex-basis: 25%;
+    }
+
+    div.field {
+      padding-right: 10px;
+    }
+
+    div.title {
+      text-align: left;
+    }
+
+    div.options {
+      flex-basis: 25%;
+      text-align: right;
+    }
+
+    div.button {
+      padding-top: 8px;
+    }
+  }
+}
+.payments {
+  margin-top: 20px;
+  p.total-to-pay {
+    font-size: 20px;
+    margin-bottom: 40px;
+  }
+
+  div.payment,
+  div.payment-title,
+  div.payment-form {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    div {
+      flex-basis: 25%;
+    }
+
+    div.field {
+      padding-right: 10px;
+    }
+
+    div.title {
+      text-align: left;
+    }
+
+    div.options {
+      flex-basis: 5%;
+      text-align: right;
+    }
+  }
+}

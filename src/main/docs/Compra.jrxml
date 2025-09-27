@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Ticket" printOrder="Horizontal" pageWidth="612" pageHeight="395" whenNoDataType="AllSectionsNoDetail" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="310f880c-6dd8-4baa-a358-c1b627abdd2f">
+	<property name="ireport.zoom" value="1.6105100000000014"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="border">
+		<box leftPadding="5" rightPadding="5">
+			<pen lineWidth="0.25" lineColor="#969696"/>
+			<topPen lineWidth="0.25" lineColor="#969696"/>
+			<leftPen lineWidth="0.25" lineColor="#969696"/>
+			<bottomPen lineWidth="0.25" lineColor="#969696"/>
+			<rightPen lineWidth="0.25" lineColor="#969696"/>
+		</box>
+	</style>
+	<parameter name="TICKET" class="com.ispc.goliath.data.entity.Ticket">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CONFIG" class="com.ispc.goliath.configuration.TicketConfig"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="company" class="com.ispc.goliath.data.entity.Company">
+		<fieldDescription><![CDATA[company]]></fieldDescription>
+	</field>
+	<field name="date" class="java.util.Date">
+		<fieldDescription><![CDATA[date]]></fieldDescription>
+	</field>
+	<field name="destination" class="java.lang.String">
+		<fieldDescription><![CDATA[destination]]></fieldDescription>
+	</field>
+	<field name="grossWeight" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[grossWeight]]></fieldDescription>
+	</field>
+	<field name="id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[id]]></fieldDescription>
+	</field>
+	<field name="inputDate" class="java.util.Date">
+		<fieldDescription><![CDATA[inputDate]]></fieldDescription>
+	</field>
+	<field name="netWeight" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[netWeight]]></fieldDescription>
+	</field>
+	<field name="observation" class="java.lang.String">
+		<fieldDescription><![CDATA[observation]]></fieldDescription>
+	</field>
+	<field name="operator" class="java.lang.String">
+		<fieldDescription><![CDATA[operator]]></fieldDescription>
+	</field>
+	<field name="outputDate" class="java.util.Date">
+		<fieldDescription><![CDATA[outputDate]]></fieldDescription>
+	</field>
+	<field name="product" class="com.ispc.goliath.data.entity.Product">
+		<fieldDescription><![CDATA[product]]></fieldDescription>
+	</field>
+	<field name="source" class="java.lang.String">
+		<fieldDescription><![CDATA[source]]></fieldDescription>
+	</field>
+	<field name="status" class="java.lang.Integer">
+		<fieldDescription><![CDATA[status]]></fieldDescription>
+	</field>
+	<field name="tareWeight" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[tareWeight]]></fieldDescription>
+	</field>
+	<field name="truckId" class="java.lang.String">
+		<fieldDescription><![CDATA[truckId]]></fieldDescription>
+	</field>
+	<field name="user" class="com.ispc.goliath.data.entity.User">
+		<fieldDescription><![CDATA[user]]></fieldDescription>
+	</field>
+	<field name="hauler" class="com.ispc.goliath.data.entity.Hauler">
+		<fieldDescription><![CDATA[carrier]]></fieldDescription>
+	</field>
+	<field name="driverLicenseCode" class="java.lang.String">
+		<fieldDescription><![CDATA[driverLicenseCode]]></fieldDescription>
+	</field>
+	<field name="purchaseOrder" class="java.lang.String">
+		<fieldDescription><![CDATA[purchaseOrder]]></fieldDescription>
+	</field>
+	<field name="trailerCode" class="java.lang.String">
+		<fieldDescription><![CDATA[trailerCode]]></fieldDescription>
+	</field>
+	<field name="vehicleType" class="com.ispc.goliath.data.entity.VehicleType">
+		<fieldDescription><![CDATA[vehicleType]]></fieldDescription>
+	</field>
+	<title>
+		<band height="65" splitType="Stretch">
+			<staticText>
+				<reportElement x="330" y="0" width="242" height="20" uuid="5adcf749-d6e7-4384-b11f-4f465afc51b8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Compra de material]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="87" y="0" width="270" height="20" uuid="d78e810e-325e-44f7-9c1e-02db4e4148fe"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{CONFIG}.getBussinesName()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="87" y="20" width="485" height="20" uuid="b14ca04a-33b5-4be4-b7ca-6aae1ec1cc78"/>
+				<textElement verticalAlignment="Middle" markup="none"/>
+				<textFieldExpression><![CDATA[$P{CONFIG}.getAddress()]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="0" y="0" width="170" height="65" uuid="c7eb4234-205f-495d-9742-4815ff469ebf"/>
+				<imageExpression><![CDATA[$P{CONFIG}.getLogoPath()]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="290" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="38" height="12" uuid="bbb5bc8c-acfb-4ef4-8b46-763f59241344"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="38" y="0" width="127" height="12" uuid="1cb1fd73-b3c4-4254-b828-8b914fb25970"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getDate()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="438" y="0" width="38" height="12" uuid="7f3adb81-f65b-453d-b796-1323aa1d301b"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Folio]]></text>
+			</staticText>
+			<textField pattern="00000000">
+				<reportElement x="476" y="0" width="96" height="12" forecolor="#FF0000" uuid="693a9e4f-00fb-4b34-bafc-e87b0470dc03"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getId()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="399" y="20" width="173" height="13" uuid="c174b1ab-164b-46d1-a4af-ef029a508dbe"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Conductor]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="399" y="33" width="173" height="13" uuid="82ec80a6-e04e-4fe2-875f-cd02ae37a8f6"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getOperator()]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="234" y="33" width="165" height="13" uuid="b02bff9c-6e67-42ea-b334-7f69772899ba"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getProduct()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="234" y="20" width="165" height="13" uuid="b843d681-5d4c-479d-9689-d27998372aea"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Producto]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="194" y="259" width="184" height="28" uuid="280612ba-dedd-475a-854d-cb1c227444ad"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom" markup="none">
+					<font fontName="Arial" size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getUser().getName()]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="0" y="59" width="87" height="13" uuid="8a8d4498-95c4-4307-9e50-865ba25402d3"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getTruckId()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="0" y="46" width="87" height="13" uuid="8c6721d1-b533-49bb-ad45-2419daccf72b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Placas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" x="0" y="72" width="234" height="13" uuid="44baa3e1-ddb6-4330-9a2b-da60307d5bd3"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Origen]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="0" y="85" width="234" height="13" uuid="50d9ac08-5c10-4367-8e83-f0925a7c057c"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getSource()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="234" y="72" width="338" height="13" uuid="39517c7f-77a5-4139-8356-4a7a77f03896"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Destino]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="234" y="85" width="338" height="13" uuid="e7ccfe8b-5208-49e2-a05a-2e55206ce397"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getDestination()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="87" y="20" width="147" height="13" uuid="8dc0ee3d-5322-4d73-a089-6ef699d5b49d"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Compañia]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="87" y="33" width="147" height="13" uuid="2e188316-8520-4ad6-9413-f136fb8183ac"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getCompany().getName()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="200" y="102" width="66" height="15" uuid="597c9b92-6316-484c-a696-28c883d79bd0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Peso Bruto]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="266" y="102" width="144" height="15" uuid="a61ee10e-a627-4b47-8ca5-73410a34053f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getGrossWeight()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="200" y="132" width="66" height="15" uuid="002cbaa1-f78f-4d8c-be4a-c5b759745928"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ajuste]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="266" y="132" width="144" height="15" uuid="dc02bf9f-5080-40e8-9d25-d3f8a93f9c7d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getAdjust()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="200" y="117" width="66" height="15" uuid="b76b3282-12e2-41ba-bb59-5b171a33cf88"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tara]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="266" y="117" width="144" height="15" uuid="5c9d0443-7996-4fb6-9b20-a3a12f8010a1"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getTareWeight()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="102" width="80" height="15" uuid="3f8b7329-4ed6-48cb-b5ae-05051a20b4bc"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Entrada]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy HH:mm" isBlankWhenNull="true">
+				<reportElement x="100" y="102" width="94" height="15" uuid="90543721-aeb7-42b6-8c95-ad535b656d27"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getInputDate()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="20" y="117" width="80" height="15" uuid="c5ed1fad-e19e-4e7b-89c5-8d97012b6d4e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Salida]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy HH:mm" isBlankWhenNull="true">
+				<reportElement x="100" y="117" width="94" height="15" uuid="be4e91a2-04d2-43df-be83-755042e91af0"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getOutputDate()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="181" width="72" height="20" uuid="4ce805f3-46fb-4d0b-b90d-8fa3a2cdd066"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Observaciones]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="0" y="201" width="572" height="34" uuid="fa622552-32c8-4388-828a-2ad9534a89d5"/>
+				<textElement verticalAlignment="Top" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getObservation()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="420" y="132" width="19" height="15" uuid="0be06aff-dd2b-4833-93a7-88cdf4257dea"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getAdjustType() == 1 ? "%" : "Kg"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="420" y="117" width="19" height="15" uuid="dd95c2f1-dd02-4fd7-8a61-0efdab702233"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Kg]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="420" y="102" width="19" height="15" uuid="27c0c4b2-e003-490f-b249-71233bee7d7b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Kg]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="399" y="59" width="173" height="13" uuid="e97dfdde-f9ea-4cc4-8efb-1652e3322d06"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getDriverLicenseCode()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="399" y="46" width="173" height="13" uuid="f06bdb0f-c9e5-4ff4-a245-9cda01d528d8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Identificación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" x="0" y="20" width="87" height="13" uuid="040353f8-5f2d-477c-8cf7-9cc234d27754"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Orden de compra]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="0" y="33" width="87" height="13" uuid="6ced7275-28d8-4036-89fa-e1179f75865b"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getPurchaseOrder()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="87" y="46" width="147" height="13" uuid="15e1ba58-403b-4163-9c46-3ca389bebc0d"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Identificación del remolque]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="87" y="59" width="147" height="13" uuid="e2cc7a0b-980d-4620-a0e5-22d5f594c45f"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getTrailerCode()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="234" y="46" width="165" height="13" uuid="251c76e2-20d2-440f-9e6d-91a743099a70"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Transportista]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="234" y="59" width="165" height="13" uuid="9867fa93-58ff-4f87-9c77-aaf9f812420b"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getHauler().getName()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="0" y="239" width="184" height="20" uuid="e2eea7e0-8a41-481e-8998-f83732b6374b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Aprobado por]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" x="0" y="259" width="184" height="28" uuid="207fc11b-f6b5-4a93-9b24-99b2ff5dbcf8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" x="388" y="239" width="184" height="20" uuid="7a1b039c-7780-4786-9ddf-bbc79170666e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Recibido por]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" x="388" y="259" width="184" height="28" uuid="e4664233-d04e-439b-a710-b07972b15aa2"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" x="194" y="239" width="184" height="20" uuid="2efd96b5-c69a-4098-be3e-af944f61527a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Pesado por]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="200" y="147" width="66" height="15" uuid="78abf092-c52c-482e-865c-3fd6b4a35116"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Peso Neto]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="266" y="147" width="144" height="15" uuid="59450979-ef5c-4af8-b762-d8d65342a5c8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getNetWeight().subtract($P{TICKET}.getAdjust())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="420" y="147" width="19" height="15" uuid="dd5523ac-f365-4dd2-9eb7-e8cfc7910cc9"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Kg]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="445" y="117" width="50" height="15" uuid="d48fa4af-93a9-4733-b89b-96a3033dd7ee"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Monto]]></text>
+			</staticText>
+			<textField pattern="¤#,##0.##;¤-#,##0.##" isBlankWhenNull="true">
+				<reportElement x="495" y="117" width="77" height="15" uuid="5b437017-6ef0-450d-9d90-531f5dc9bbe9"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getNetWeight().subtract($P{TICKET}.getAdjust()).multiply($P{TICKET}.getProduct().getPurchasePrice())]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤#,##0.00;¤-#,##0.00" isBlankWhenNull="true">
+				<reportElement x="495" y="102" width="77" height="15" uuid="779cdf5f-b511-4c03-80e9-b3a31be45b58"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font fontName="Arial" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TICKET}.getProduct().getPurchasePrice()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="445" y="102" width="50" height="15" uuid="5a7b7ce7-67df-4686-9e16-7fcf14e047ca"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Precio]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+</jasperReport>

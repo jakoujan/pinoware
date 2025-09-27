@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Reporte de produccion" pageWidth="612" pageHeight="792" columnWidth="584" leftMargin="14" rightMargin="14" topMargin="28" bottomMargin="28" uuid="4d2fec51-e990-48a5-bab8-8b14dcfda4bf">
+	<property name="ireport.zoom" value="1.464100000000018"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="border">
+		<box leftPadding="5" rightPadding="5">
+			<pen lineWidth="0.25" lineColor="#969696"/>
+			<topPen lineWidth="0.25" lineColor="#969696"/>
+			<leftPen lineWidth="0.25" lineColor="#969696"/>
+			<bottomPen lineWidth="0.25" lineColor="#969696"/>
+			<rightPen lineWidth="0.25" lineColor="#969696"/>
+		</box>
+	</style>
+	<parameter name="start_date" class="java.util.Date"/>
+	<parameter name="end_date" class="java.util.Date"/>
+	<parameter name="company" class="com.ispc.goliath.data.entity.Company"/>
+	<parameter name="product" class="com.ispc.goliath.data.entity.Product"/>
+	<parameter name="user" class="com.ispc.goliath.data.entity.User"/>
+	<parameter name="carrier" class="com.ispc.goliath.data.entity.Carrier"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="company" class="com.ispc.goliath.data.entity.Company">
+		<fieldDescription><![CDATA[company]]></fieldDescription>
+	</field>
+	<field name="date" class="java.util.Date">
+		<fieldDescription><![CDATA[date]]></fieldDescription>
+	</field>
+	<field name="destination" class="java.lang.String">
+		<fieldDescription><![CDATA[destination]]></fieldDescription>
+	</field>
+	<field name="grossWeight" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[grossWeight]]></fieldDescription>
+	</field>
+	<field name="id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[id]]></fieldDescription>
+	</field>
+	<field name="inputDate" class="java.util.Date">
+		<fieldDescription><![CDATA[inputDate]]></fieldDescription>
+	</field>
+	<field name="netWeight" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[netWeight]]></fieldDescription>
+	</field>
+	<field name="operator" class="java.lang.String">
+		<fieldDescription><![CDATA[operator]]></fieldDescription>
+	</field>
+	<field name="outputDate" class="java.util.Date">
+		<fieldDescription><![CDATA[outputDate]]></fieldDescription>
+	</field>
+	<field name="product" class="com.ispc.goliath.data.entity.Product">
+		<fieldDescription><![CDATA[product]]></fieldDescription>
+	</field>
+	<field name="source" class="java.lang.String">
+		<fieldDescription><![CDATA[source]]></fieldDescription>
+	</field>
+	<field name="status" class="java.lang.Integer">
+		<fieldDescription><![CDATA[status]]></fieldDescription>
+	</field>
+	<field name="tareWeight" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[tareWeight]]></fieldDescription>
+	</field>
+	<field name="truckId" class="java.lang.String">
+		<fieldDescription><![CDATA[truckId]]></fieldDescription>
+	</field>
+	<field name="user" class="com.ispc.goliath.data.entity.User">
+		<fieldDescription><![CDATA[user]]></fieldDescription>
+	</field>
+	<field name="carrier" class="com.ispc.goliath.data.entity.Carrier">
+		<fieldDescription><![CDATA[carrier]]></fieldDescription>
+	</field>
+	<field name="driverLicenseCode" class="java.lang.String">
+		<fieldDescription><![CDATA[driverLicenseCode]]></fieldDescription>
+	</field>
+	<field name="purchaseOrder" class="java.lang.String">
+		<fieldDescription><![CDATA[purchaseOrder]]></fieldDescription>
+	</field>
+	<field name="trailerCode" class="java.lang.String">
+		<fieldDescription><![CDATA[trailerCode]]></fieldDescription>
+	</field>
+	<title>
+		<band height="93" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="245" height="32" uuid="25d2872d-743c-49ed-8619-b65965fdc3b2"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="24"/>
+				</textElement>
+				<text><![CDATA[Reporte de pesaje]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="380" y="0" width="204" height="20" uuid="9d6348ce-673d-4385-975b-7a8089badf0c"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SPC goliath camionero 2019]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="426" y="32" width="158" height="20" uuid="1e911da0-e6d7-4352-afea-802d7c839bf8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="0" y="52" width="78" height="13" uuid="1a131a0b-c948-435a-aac0-b00eb34ebd32"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Inicial]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement style="border" x="78" y="52" width="100" height="13" uuid="6e9c864f-5840-4e7d-ac82-18d3346d14de"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{start_date}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="178" y="52" width="78" height="13" uuid="f9ab7822-87b9-4f07-be4c-81cf1872fbf0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha final]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement style="border" x="256" y="52" width="100" height="13" uuid="212a72a8-2001-489d-a924-1a63015dd995"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{end_date}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="356" y="52" width="41" height="13" uuid="0072d5c9-5b25-4fe9-81bd-92e5eca34eee"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Usuario]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="334" y="65" width="250" height="13" uuid="49a83760-758d-4702-93b6-7a012bf9794b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{company}.getName()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="256" y="65" width="78" height="13" uuid="e5cb03c9-74d9-4104-b278-0285fb67bfa0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Compañia]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="397" y="52" width="187" height="13" uuid="524560e7-faec-4529-804a-9ff315a0288c"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{user}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="0" y="65" width="78" height="13" uuid="5fa80cab-52f4-4a99-9939-dc375f9dbb98"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Producto]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="78" y="65" width="178" height="13" uuid="d9733497-0bf7-4139-93e0-55c67e07cb8b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{product}.getShortDescription()]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="78" y="78" width="506" height="13" uuid="262c6d33-187a-4b0d-a1dd-18ec36aedd3b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{carrier}.getName()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" x="0" y="78" width="78" height="13" uuid="e37af440-4fa8-4f56-afa5-6bbd3539118e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Transportista]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="110" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="0" y="36" width="183" height="12" uuid="95f10e2e-5f12-4924-946f-55d61c428ac5"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{company}.getName()]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="183" y="36" width="147" height="12" uuid="46e87c9d-9ea1-4fc5-bea3-ce61da1f3bd5"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{product}.getShortDescription()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="0" y="24" width="183" height="12" forecolor="#333333" backcolor="#F9F9F9" uuid="984f532b-6e2d-476e-8912-cf39086d23ce"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Compañia]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="183" y="24" width="147" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="c26a96bf-b339-4dfb-9cfc-a63dd2a6421e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Producto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="0" y="72" width="183" height="18" forecolor="#333333" backcolor="#F7F7F7" uuid="fa65cc81-3b2d-4cd3-90ab-d9a60b550d02"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Bruto]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement style="border" x="0" y="90" width="183" height="18" uuid="8df872e1-d8d7-4e4f-aa23-eed029bfd741"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{grossWeight}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="380" y="72" width="204" height="18" forecolor="#333333" backcolor="#F9F9F9" uuid="80f3b725-e48e-449f-84ef-88bb2adbc7ca"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Neto]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement style="border" x="380" y="90" width="204" height="18" uuid="c94ed5de-a664-47c4-8ee3-8ceeaa77136d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{netWeight}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="454" y="0" width="130" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="bf19e650-743a-4b7f-83b8-8b9a0fa74676"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Destino]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="454" y="12" width="130" height="12" uuid="d6563b53-be3e-4008-85f1-1e26381fd72e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{destination}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="324" y="0" width="130" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="fb650d94-fb9d-4328-8cbf-dfce552149fe"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Origen]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="324" y="12" width="130" height="12" uuid="0a61a8ef-4cfa-40b2-bc3f-25632a1477f1"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{source}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="263" y="0" width="61" height="12" forecolor="#333333" backcolor="#F9F9F9" uuid="feeae4f5-25f9-40e1-94e5-5663c2e93e3a"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Fecha]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement style="border" x="263" y="12" width="61" height="12" uuid="8466cb16-26c6-4bfd-93f3-7aaf331772dc"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{date}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="404" y="48" width="90" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="72dfca50-f256-434b-87a4-435250561de4"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Entrada]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy HH:mm" isBlankWhenNull="true">
+				<reportElement style="border" x="404" y="60" width="90" height="12" uuid="bbdd4ba6-b9ab-40b6-ba3a-7d9c9844452b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{inputDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="494" y="48" width="90" height="12" forecolor="#333333" backcolor="#F9F9F9" uuid="90c2d7a0-9d40-45c7-aa95-161ece3e6ca0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Salida]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy HH:mm" isBlankWhenNull="true">
+				<reportElement style="border" x="494" y="60" width="90" height="12" uuid="a5d84bee-82b3-4315-b7bb-cea88278618b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{outputDate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="330" y="36" width="138" height="12" uuid="c3bcb653-deff-4a39-b27d-f84173875158"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{operator}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="330" y="24" width="138" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="fec3a0af-e7aa-4a86-a544-aeacb77c85c8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Nombre del conductor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="0" y="60" width="95" height="12" uuid="ed3cf38e-6549-4c82-8c7f-796b704623bc"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{truckId}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="0" y="48" width="95" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="a245597c-e460-42c4-8aa6-820798a63422"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Placas del vehiculo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="130" y="0" width="133" height="12" forecolor="#333333" backcolor="#F9F9F9" uuid="13dea7fb-a08d-4577-b6bd-18951cb8a0f8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Usuario]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="130" y="12" width="133" height="12" uuid="1c8755d1-df73-458a-b14f-5e4382c50d98"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{user}]]></textFieldExpression>
+			</textField>
+			<textField pattern="00000000" isBlankWhenNull="true">
+				<reportElement style="border" x="0" y="12" width="51" height="12" forecolor="#990000" uuid="790662bd-3930-4758-8aff-6dbfe3e80df6"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="0" y="0" width="51" height="12" forecolor="#333333" backcolor="#F9F9F9" uuid="e19606a4-edcb-42e8-b3fd-e8deacc8564c"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Folio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="183" y="72" width="197" height="18" forecolor="#333333" backcolor="#F9F9F9" uuid="54da4db6-5e64-4593-b407-8edad7dde0ec"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Tara]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement style="border" x="183" y="90" width="197" height="18" uuid="007d1778-bb0d-4d3d-939c-437ecc35bacf"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tareWeight}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="51" y="0" width="79" height="12" forecolor="#333333" backcolor="#F9F9F9" uuid="26b38fb6-71c7-4fbc-87b2-929456a36fa7"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Orden de compra]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement style="border" x="51" y="12" width="79" height="12" forecolor="#000000" uuid="954cf5cd-fb0d-4c1e-a68e-988d07f31814"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{purchaseOrder}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="226" y="48" width="178" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="1551de40-b2f7-4039-a3e3-8f986bce19e0"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Transportista]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="226" y="60" width="178" height="12" uuid="d77ce07b-757c-4532-8efc-70b510beb1ed"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{carrier}.getName()]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="468" y="36" width="116" height="12" uuid="c956d17a-5b68-4b99-97ad-54bd5e16bf8e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{driverLicenseCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="468" y="24" width="116" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="adda2cf1-fb26-4f61-9d6b-3f479e726925"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Identificación del conductor]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="border" x="95" y="60" width="131" height="12" uuid="fb46e6b3-8bf7-47a9-953c-39ca4eb15456"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{trailerCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="border" mode="Opaque" x="95" y="48" width="131" height="12" forecolor="#333333" backcolor="#F7F7F7" uuid="7457bb42-1eb8-4954-9aae-2dabfc38a3fb"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Identificación de remolque]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="108" width="584" height="1" forecolor="#969696" uuid="9c4e6e46-b70c-4482-8aad-791cf06cce37"/>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="36" splitType="Stretch">
+			<textField>
+				<reportElement x="378" y="0" width="206" height="12" uuid="dd66043c-fd2d-4a6e-b222-bd09446b2b81"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pagina " + $V{PAGE_NUMBER} + " de " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="488" y="24" width="96" height="12" uuid="f3f273db-b64a-4419-b9ea-ca6474dab5eb"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[www.ispc.com.mx]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="450" y="12" width="134" height="12" uuid="35f97ece-1148-4332-bebb-0776880aae58"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[SPC goliath Camionero 2019]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>

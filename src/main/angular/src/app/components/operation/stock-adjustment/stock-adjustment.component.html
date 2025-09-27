@@ -1,0 +1,57 @@
+<h2 mat-dialog-title>Ajustar existencias</h2>
+<mat-dialog-content class="sep-bottom-20">
+    <form [formGroup]="form">
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Producto" formControlName="shortDescription" readonly />
+                </mat-form-field>
+            </div>
+        </div>
+        <h3>Existencias</h3>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Existencias actuales" formControlName="currentStock" readonly />
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Nueva existencia" formControlName="quantity" (change)="updateStock()"/>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.quantity"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col sep-bottom-20 sep-top-20">
+                <mat-checkbox formControlName="sumatory" (change)="updateStock()">Sumar exitencias</mat-checkbox>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Existencias actualizadas" formControlName="updatedStock" readonly/>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.updatedStock"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Diferencia" formControlName="diference" readonly/>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.diference"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="sep-right-10" (click)="close()">Cancelar</button>
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

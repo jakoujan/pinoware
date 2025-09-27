@@ -1,0 +1,349 @@
+<mat-toolbar class="module-toolbar" role="heading">
+    <mat-toolbar-row>
+        <span>Configuración del sistema</span>
+        <span class="filler"></span>
+        <button mat-flat-button color="accent" aria-labelledby="Nuevo cliente" [disabled]="generalForm.invalid"
+            (click)="save()">
+            Guardar
+        </button>
+    </mat-toolbar-row>
+</mat-toolbar>
+
+<div class="accordion-config">
+    <mat-accordion>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Configuración del ticket
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <form [formGroup]="ticketForm">
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Tipo de impresión</mat-label>
+                            <mat-select matNativeControl formControlName="type" placeholder="Tipo de impresión"
+                                required>
+                                <mat-option *ngFor="let type of printerTypes" [value]="type.id">
+                                    {{ type.description }}</mat-option>
+                            </mat-select>
+                            <mat-error>
+                                <custom-mat-error [control]="ticketForm.controls.type"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Impresora</mat-label>
+                            <mat-select matNativeControl formControlName="printer" placeholder="Impresora" required>
+                                <mat-option *ngFor="let printer of printers" [value]="printer">{{ printer }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error>
+                                <custom-mat-error [control]="ticketForm.controls.printer"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Nombre o Razon social</mat-label>
+                            <input matInput placeholder="Nombre o Razon social" formControlName="bussinesName" required>
+                            <mat-error>
+                                <custom-mat-error [control]="ticketForm.controls.bussinesName"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Dirección</mat-label>
+                            <input matInput placeholder="Dirección" formControlName="address" required>
+                            <mat-error>
+                                <custom-mat-error [control]="ticketForm.controls.address"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Formato del ticket</mat-label>
+                            <input matInput placeholder="Formato del ticket" formControlName="template" required>
+                            <mat-error>
+                                <custom-mat-error [control]="ticketForm.controls.template"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Logotipo</mat-label>
+                            <input matInput placeholder="Logotipo" formControlName="logoPath" required>
+                            <mat-error>
+                                <custom-mat-error [control]="ticketForm.controls.logoPath"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div [hidden]="checkPrinter">
+                    <h3>Configuración impresora Serial</h3>
+                    <div class="row">
+                        <div class="col">
+                            <mat-form-field class="input-full-width" appearance="fill">
+                                <mat-label>Puerto</mat-label>
+                                <input matInput placeholder="Puerto" formControlName="name" required>
+                                <mat-error>
+                                    <custom-mat-error [control]="ticketForm.controls.name"></custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="col">
+                            <mat-form-field class="input-full-width" appearance="fill">
+                                <mat-label>Baudios</mat-label>
+                                <mat-select matNativeControl placeholder="Baudios" formControlName="baudrate" required>
+                                    <mat-option *ngFor="let baudrate of baudrates" [value]="baudrate">
+                                        {{ baudrate }}</mat-option>
+                                </mat-select>
+                                <mat-error>
+                                    <custom-mat-error [control]="ticketForm.controls.baudrate"></custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="col">
+                            <mat-form-field class="input-full-width" appearance="fill">
+                                <mat-label>Paridad</mat-label>
+                                <mat-select matNativeControl placeholder="Paridad" formControlName="parity" required
+                                    [compareWith]="compare">
+                                    <mat-option *ngFor="let parity of parities" [value]="parity">
+                                        {{ parity.description }}</mat-option>
+                                </mat-select>
+                                <mat-error>
+                                    <custom-mat-error [control]="ticketForm.controls.parity"></custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="col">
+                            <mat-form-field class="input-full-width" appearance="fill">
+                                <mat-label>Bits de datos</mat-label>
+                                <mat-select matNativeControl placeholder="Bits de datos" formControlName="databits"
+                                    required>
+                                    <mat-option *ngFor="let databit of databits" [value]="databit">
+                                        {{ databit }}</mat-option>
+                                </mat-select>
+                                <mat-error>
+                                    <custom-mat-error [control]="ticketForm.controls.baudrate"></custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="col">
+                            <mat-form-field class="input-full-width" appearance="fill">
+                                <mat-label>Bit de parada</mat-label>
+                                <mat-select matNativeControl placeholder="Bit de parada" formControlName="stopbits"
+                                    required [compareWith]="compare">
+                                    <mat-option *ngFor="let stopbit of stopbits" [value]="stopbit">
+                                        {{ stopbit.description }}</mat-option>
+                                </mat-select>
+                                <mat-error>
+                                    <custom-mat-error [control]="ticketForm.controls.stopbits"></custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </mat-expansion-panel>
+        <!--mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Servidor correo electronico (SMTP)
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <form [formGroup]="smtpForm">
+                <div class="row">
+                    <div class="col">
+                        <mat-checkbox formControlName="send">Enviar notificaciones por correo</mat-checkbox>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col-8">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Host</mat-label>
+                            <input matInput placeholder="Host" formControlName="host" required>
+                            <mat-error>
+                                <custom-mat-error [control]="smtpForm.controls.host"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col col-4">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Puerto</mat-label>
+                            <input matInput placeholder="Puerto" formControlName="port" required>
+                            <mat-error>
+                                <custom-mat-error [control]="smtpForm.controls.port"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Usuario</mat-label>
+                            <input matInput placeholder="Usuario" formControlName="user" required>
+                            <mat-error>
+                                <custom-mat-error [control]="smtpForm.controls.user"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Password</mat-label>
+                            <input matInput type="assword" placeholder="Password" formControlName="password" required>
+                            <mat-error>
+                                <custom-mat-error [control]="smtpForm.controls.password"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-checkbox formControlName="startTLSEnable">STARTTLS </mat-checkbox>
+                        <mat-label></mat-label>
+                        <mat-checkbox style="margin-left: 10px;" formControlName="authentication">El Servidor
+                            requiere autenticación
+                        </mat-checkbox>
+                    </div>
+                </div>
+            </form>
+        </mat-expansion-panel-->
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Camaras
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <form [formGroup]="cameraForm">
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Ancho de la imagen</mat-label>
+                            <input matInput placeholder="Ancho de la imagen" formControlName="width" required>
+                            <mat-error>
+                                <custom-mat-error [control]="cameraForm.controls.width"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Alto de la image</mat-label>
+                            <input matInput placeholder="Alto de la image" formControlName="height" required>
+                            <mat-error>
+                                <custom-mat-error [control]="cameraForm.controls.height"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Integración
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <form [formGroup]="odooForm">
+                <div class="row">
+                    <div class="col">
+                        <mat-checkbox formControlName="active" (change)="odooActive($event)">Activar</mat-checkbox>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Endpoint</mat-label>
+                            <input matInput placeholder="Endpoint" formControlName="endpoint">
+                            <mat-error>
+                                <custom-mat-error [control]="odooForm.controls.endpoint"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Hash de seguridad</mat-label>
+                            <input matInput placeholder="Hash de seguridad" formControlName="hash">
+                            <mat-error>
+                                <custom-mat-error [control]="odooForm.controls.hash"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Activación del sistema
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="sep-bottom-20 sep-top-20">
+                <p class="label">Activación de Goliath Camionero 2021</p>
+                <p class="status">{{ activationStatus }}</p>
+            </div>
+            <form class="sep-top-20" *ngIf="showActivationForm" [formGroup]="activationForm">
+                <div class="row sep-bottom-20">
+                    <div class="col sep-bottom-20">
+                        <label class="label">Metodo de activación</label>
+                        <mat-radio-group aria-label="Metodo de activación" formControlName="method">
+                            <mat-radio-button [value]="1">Internet</mat-radio-button>
+                            <mat-radio-button [value]="2">Teléfono</mat-radio-button>
+                        </mat-radio-group>
+                        <mat-error>
+                            <custom-mat-error [control]="activationForm.controls.method"></custom-mat-error>
+                        </mat-error>
+                    </div>
+                </div>
+                <div class="row sep-bottom-20">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Clave serial</mat-label>
+                            <input matInput type="input" placeholder="Clave serial" formControlName="serial" required>
+                            <mat-error>
+                                <custom-mat-error [control]="activationForm.controls.serial"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row sep-bottom-20">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Llave</mat-label>
+                            <input matInput type="input" placeholder="Llave" formControlName="key" readonly required>
+                            <mat-error>
+                                <custom-mat-error [control]="activationForm.controls.key"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Clave de licencia electronica</mat-label>
+                            <input matInput type="input" placeholder="Clave de licencia electronica"
+                                [readonly]="activationForm.controls.method.value === 1" formControlName="license">
+                            <mat-error>
+                                <custom-mat-error [control]="activationForm.controls.license"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <button mat-raised-button color="accent" [disabled]="activationForm.invalid"
+                            (click)="activate()">Activar</button>
+                    </div>
+                </div>
+            </form>
+        </mat-expansion-panel>
+    </mat-accordion>
+</div>

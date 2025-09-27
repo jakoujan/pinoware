@@ -1,0 +1,334 @@
+<mat-vertical-stepper linear="true" #stepper (selectionChange)="mvsOnSelectionChange($event)">
+    <mat-step [stepControl]="ticketForm">
+        <form [formGroup]="ticketForm">
+            <ng-template matStepLabel>Llenar datos del ticket</ng-template>
+            <div class="row sep-top-20">
+                <div class="col">
+                    <mat-form-field class="input-full-width" appearance="fill">
+                        <mat-label>Identificación</mat-label>
+                        <input matInput placeholder="Identificación" formControlName="driverLicenseCode">
+                        <mat-error>
+                            <custom-mat-error [control]="ticketForm.controls.driverLicenseCode">
+                            </custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col">
+                    <mat-form-field class="input-full-width" appearance="fill">
+                        <mat-label>Nombre</mat-label>
+                        <input matInput placeholder="Nombre" formControlName="operator" required>
+                        <mat-error>
+                            <custom-mat-error [control]="ticketForm.controls.operator">
+                            </custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <mat-divider inset="true" class="divider"></mat-divider>
+            <h3>Datos varios</h3>
+            <div class="row">
+                <div class="col">
+                    <mat-form-field class="input-full-width" appearance="fill">
+                        <mat-label>Nombre de la compañia</mat-label>
+                        <mat-select matNativeControl placeholder="Nombre de la compañia" required
+                            formControlName="company" [compareWith]="compare">
+                            <mat-option>
+                                <ngx-mat-select-search [formControl]="filters.company"
+                                    placeholderLabel="Busqueda de compañias"
+                                    noEntriesFoundLabel="'No se ha encontrado un registro'">
+                                </ngx-mat-select-search>
+                            </mat-option>
+                            <mat-option *ngFor="let company of filteredCompanies" [value]="company">
+                                {{ company.name }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error>
+                            <custom-mat-error [control]="ticketForm.controls.company">
+                            </custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <mat-form-field class="input-full-width" appearance="fill">
+                        <mat-label>Orden de compra</mat-label>
+                        <input matInput placeholder="Orden de compra" formControlName="purchaseOrder">
+                        <mat-error>
+                            <custom-mat-error [control]="ticketForm.controls.purchaseOrder">
+                            </custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <mat-divider inset="true" class="divider"></mat-divider>
+            <h3>Otros</h3>
+            <div class="box sep-bottom-20">
+                <div class="col">
+                    <mat-form-field class="input-full-width" appearance="fill">
+                        <mat-label>Observaciones</mat-label>
+                        <textarea rows="5" matInput placeholder="Observaciones"
+                            formControlName="observation"></textarea>
+                        <mat-error>
+                            <custom-mat-error [control]="ticketForm.controls.observation">
+                            </custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div>
+                <button mat-button matStepperNext>Siguiente</button>
+            </div>
+        </form>
+    </mat-step>
+    <mat-step [stepControl]="transactionForm">
+        <ng-template matStepLabel>Datos de la transacción</ng-template>
+        <form [formGroup]="transactionForm">
+            <div class="row sep-top-20">
+                <div class="col">
+                    <mat-form-field class="input-full-width" appearance="fill">
+                        <mat-label>Transacción</mat-label>
+                        <mat-select matNativeControl placeholder="Transacción" required formControlName="type"
+                            [compareWith]="compare">
+                            <mat-option *ngFor="let transaction of transactionType" [value]="transaction.id">
+                                {{ transaction.description }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error>
+                            <custom-mat-error [control]="weightForm.controls.type">
+                            </custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <product-count [ticket]="ticket" formControlName="productCount"></product-count>
+            <mat-error>
+                <custom-mat-error [control]="weightForm.controls.product">
+                </custom-mat-error>
+            </mat-error>
+        </form>
+        <div class="products sep-top-20">
+            <div class="product-title">
+                <div class="title"><strong>Producto</strong></div>
+                <div class="title"><strong>Peso</strong></div>
+                <div class="title"><strong>Importe</strong></div>
+                <div class="title options">
+                    <button mat-icon-button (click)="addProduct()" [disabled]="canAddProducts">
+                        <mat-icon>add</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <div class="product" *ngFor="let product of ticket.products">
+                <div class="field">
+                    {{ product.product.shortDescription }}
+                </div>
+                <div class="field">
+                    {{ product.weight | number }}
+                </div>
+                <div class="field">
+                    {{ product.amount | currency }}
+                </div>
+                <div class="options">
+                    <div class="options">
+                        <button mat-icon-button [matMenuTriggerFor]="appMenu">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #appMenu="matMenu">
+                            <button mat-menu-item (click)="deleteProduct(product)">
+                                <mat-icon>delete</mat-icon> Eliminar
+                            </button>
+                        </mat-menu>
+                    </div>
+                </div>
+            </div>
+            <form [formGroup]="weightForm" *ngIf="showProductForm">
+                <div class="product">
+                    <div class="field">
+                        <mat-form-field class="input-full-width" appearance="fill">
+                            <mat-label>Producto</mat-label>
+                            <mat-select matNativeControl placeholder="Producto" required formControlName="product"
+                                [compareWith]="compare">
+                                <mat-option>
+                                    <ngx-mat-select-search [formControl]="filters.product"
+                                        placeholderLabel="Busqueda de productos"
+                                        noEntriesFoundLabel="'No se ha encontrado un registro'">
+                                    </ngx-mat-select-search>
+                                </mat-option>
+                                <mat-option *ngFor="let product of filteredProducts" [value]="product">
+                                    {{ product.shortDescription }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error>
+                                <custom-mat-error [control]="weightForm.controls.product">
+                                </custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="field">
+                        <mat-form-field class="input-full-width input-number" appearance="fill">
+                            <mat-label>Peso</mat-label>
+                            <input matInput type="number" class="right-align" placeholder="Peso"
+                                formControlName="weight" readonly>
+                            <span matSuffix> &nbsp; Kg</span>
+                            <mat-error>
+                                <custom-mat-error [control]="weightForm.controls.weight">
+                                </custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="field">
+                        <mat-form-field class="input-full-width input-number" appearance="fill">
+                            <mat-label>Importe</mat-label>
+                            <input matInput type="number" class="right-align" placeholder="Importe"
+                                formControlName="amount" readonly>
+                        </mat-form-field>
+                    </div>
+                    <div class="field button">
+                        <button mat-flat-button color="accent" (click)="addProductToTicket()"
+                            [disabled]="weightForm.invalid">Agregar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div>
+            <button mat-button matStepperPrevious>Atras</button>
+            <button mat-button matStepperNext>Siguiente</button>
+        </div>
+    </mat-step>
+    <mat-step [stepControl]="paymentsForm">
+        <ng-template matStepLabel>Metodos de pago</ng-template>
+        <div class="payments">
+            <p class="total-to-pay">Monto a pagar: <b>{{totalToPay | currency}}</b></p>
+            <div class="payment-title">
+                <div class="title"><strong>Metodo de pago</strong></div>
+                <div class="title"><strong>Observaciones</strong></div>
+                <div class="title"><strong>Cantidad abonada</strong></div>
+                <div class="title"><strong>Resta</strong></div>
+                <div class="title options">
+                    <button mat-icon-button (click)="addPayment()" [disabled]="canAddPayment">
+                        <mat-icon>add</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <mat-divider inset="true" class="divider"></mat-divider>
+            <ng-container *ngFor="let payment of payments">
+                <div class="payment">
+                    <div class="method"><strong>{{payment.paymentMethod.paymentMethod}}</strong>
+                    </div>
+                    <div class="observations">{{payment.observations}}</div>
+                    <div class="amount">{{payment.amount | currency}}</div>
+                    <div class="remainign">{{payment.remaining | currency}}</div>
+                    <div class="options">
+                        <button mat-icon-button [matMenuTriggerFor]="appMenu">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #appMenu="matMenu">
+                            <button mat-menu-item (click)="editPayment(payment)">
+                                <mat-icon>create</mat-icon> Editar
+                            </button>
+                            <button mat-menu-item (click)="deletePayment(payment)">
+                                <mat-icon>delete</mat-icon> Eliminar
+                            </button>
+                        </mat-menu>
+                    </div>
+                </div>
+                <mat-divider inset="true" class="divider"></mat-divider>
+            </ng-container>
+            <ng-container *ngIf="showPaymentForm">
+                <form [formGroup]="paymentForm">
+                    <div class="payment-form">
+                        <div class="field method">
+                            <mat-form-field class="input-full-width">
+                                <mat-label>Metodo de pago</mat-label>
+                                <mat-select matNativeControl placeholder="Metodo de pago"
+                                    formControlName="paymentMethod" required [compareWith]="compare">
+                                    <mat-option *ngFor="let paymentMethod of paymentMethods" [value]="paymentMethod">
+                                        {{ paymentMethod.paymentMethod }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error>
+                                    <custom-mat-error [control]="paymentForm.controls.paymentMethod">
+                                    </custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="field observations">
+                            <mat-form-field class="input-full-width">
+                                <mat-label>Observaciones</mat-label>
+                                <input matInput placeholder="Observaciones" formControlName="observations">
+                                <mat-error>
+                                    <custom-mat-error [control]="paymentForm.controls.observations">
+                                    </custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="field amount">
+                            <mat-form-field class="input-full-width">
+                                <mat-label>Monto</mat-label>
+                                <input matInput placeholder="Monto" formControlName="amount">
+                                <mat-error>
+                                    <custom-mat-error [control]="paymentForm.controls.amount">
+                                    </custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div class="remaining">
+                        </div>
+                        <div class="options">
+                            <button mat-flat-button color="accent" [disabled]="paymentForm.invalid"
+                                (click)="savePayment()">Agregar</button>
+                        </div>
+                    </div>
+                </form>
+                <mat-divider inset="true" class="divider"></mat-divider>
+            </ng-container>
+            <form [formGroup]="paymentsForm">
+                <payments-validator formControlName="payments"></payments-validator>
+                <mat-error>
+                    <custom-mat-error [control]="paymentsForm.controls.payments">
+                    </custom-mat-error>
+                </mat-error>
+            </form>
+        </div>
+        <div>
+            <button mat-button matStepperPrevious>Atras</button>
+            <button mat-button matStepperNext [disabled]="paymentsForm.invalid">Siguiente</button>
+        </div>
+    </mat-step>
+    <mat-step [stepControl]="printForm">
+        <ng-template matStepLabel>Impresión y verificación del ticket</ng-template>
+        <form [formGroup]="printForm">
+            <div class="row sep-top-20 sep-bottom-20">
+                <div class="col">
+                    <mat-checkbox formControlName="print">Imprimir ticket</mat-checkbox>
+                </div>
+            </div>
+            <div class="row sep-top-20 sep-bottom-20">
+                <div class="col">
+                    <mat-form-field class="input-full-width" appearance="fill">
+                        <mat-label>Formato de impresión</mat-label>
+                        <mat-select matNativeControl placeholder="Formato de impresión" formControlName="form"
+                            [disabled]="checkPrint" [required]="!checkPrint" [compareWith]="compare">
+                            <mat-option *ngFor="let form of forms" [value]="form">
+                                {{ form.form }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error>
+                            <custom-mat-error [control]="printForm.controls.form"></custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="row sep-bottom-20">
+                <div class="col">
+                    <mat-slider class="input-full-width" appearance="fill" thumbLabel [displayWith]="formatLabel"
+                        formControlName="copies" [disabled]="checkPrint" tickInterval="1" min="1" max="5"></mat-slider>
+                </div>
+            </div>
+        </form>
+        <div>
+            <button class="mat-button-separator" mat-button matStepperPrevious>Atras</button>
+            <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+        </div>
+    </mat-step>
+</mat-vertical-stepper>

@@ -1,0 +1,5 @@
+/src/main/angular/node_modules/
+/src/main/resources/static/
+/target/
+/src/main/angular/.angular/
+/.idea/

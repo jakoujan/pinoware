@@ -1,0 +1,23 @@
+.horizontal-list {
+  display: flex;
+  flex-direction: row;
+  .payment-method-card {
+    flex: 1 1 0;
+    max-width: 270px;
+  }
+}
+
+.payment-method-data {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  div.payment-method-icon {
+    .icon {
+      font-size: 25px;
+    }
+  }
+  div.properties {
+      margin-top: 10px;
+    font-size: 14px;
+  }
+}

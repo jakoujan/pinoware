@@ -1,0 +1,121 @@
+<h2 mat-dialog-title>Datos de compañia</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" novalidate>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Nombre/Razon social" formControlName="name" required>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.name"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Contacto" formControlName="contact" required>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.contact"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-select matNativeControl placeholder="Categoria" formControlName="category" required
+                        [compareWith]="compare">
+                        <mat-option *ngFor="let category of categories" [value]="category">
+                            {{ category.category }}</mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.category"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="R.F.C." formControlName="taxId">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.taxId"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Telefono" formControlName="telephone">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.telephone"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Correo electronico" formControlName="email">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.email"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Domicilio" formControlName="address">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.address"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Colonia" formControlName="settlement">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.settlement"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Ciudad" formControlName="city">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.city"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Estado" formControlName="state">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.state"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Codigo postal" formControlName="postalCode">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.postalCode"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="País" formControlName="country">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.country"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="sep-right-10" (click)="close()">Cancelar</button>
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

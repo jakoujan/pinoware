@@ -1,0 +1,68 @@
+<h2 mat-dialog-title>Datos de vehiculo</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" novalidate>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-select matNativeControl placeholder="Tipo" formControlName="vehicleType"
+                        [compareWith]="compare">
+                        <mat-option *ngFor="let type of types" [value]="type">{{ type.description }}</mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.vehicleType"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Descripción" formControlName="description" required>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.description"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Conductor" formControlName="driver" required>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.driver"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col box">
+                <div class="col">
+                    <mat-form-field class="input-full-width">
+                        <input matInput placeholder="Placas" formControlName="plates" required>
+                        <mat-error>
+                            <custom-mat-error [control]="form.controls.plates"></custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col">
+                    <mat-form-field class="input-full-width">
+                        <input matInput placeholder="Peso" formControlName="weight" required>
+                        <mat-error>
+                            <custom-mat-error [control]="form.controls.weight"></custom-mat-error>
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Observaciones" formControlName="observations">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.observations"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="sep-right-10" (click)="close()">Cancelar</button>
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

@@ -1,0 +1,68 @@
+.form {
+  flex: 2;
+  .card {
+    margin: 20px 0 20px 30px;
+  }
+}
+.mat-radio-button ~ .mat-radio-button {
+  margin-left: 16px;
+}
+
+.content {
+  padding: 5px 20px;
+  height: 450px;
+}
+
+.summary {
+  .card {
+    margin: 20px 30px 20px 0;
+  }
+  .image-container {
+    width: 100%;
+    .camera-evidence {
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+
+.right-align {
+  text-align: right;
+}
+
+input.right-align::-webkit-outer-spin-button,
+input.right-align::-webkit-inner-spin-button {
+  display: none;
+}
+
+input.right-align {
+  -moz-appearance: textfield;
+}
+
+input.size-25 {
+  font-size: 25px;
+}
+
+input.size-35 {
+  font-size: 35px;
+}
+
+.weights-content {
+  display: block;
+  margin: 20px 0;
+  .weights-header {
+    display: flex;
+  }
+}
+
+.weight-item {
+  width: 100%;
+  display: flex;
+  .weight-data {
+    width: 100% !important;
+    display: flex;
+    div {
+      flex: 1 1 0px;
+    }
+  }
+}

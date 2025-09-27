@@ -1,0 +1,73 @@
+<mat-toolbar class="module-toolbar" role="heading">
+    <mat-toolbar-row class="toolbar">
+        <span>Inventarios</span>
+        <span class="filler"></span>
+        <button mat-flat-button aria-labelledby="Exportar" (click)="export()">
+            Exportar
+        </button>
+        <button mat-flat-button color="accent" aria-labelledby="Nuevo cliente" (click)="initialStock()">
+            Inventario inicial
+        </button>
+        <button mat-icon-button class="search-button" aria-labelledby="Busqueda" (click)="toggleSearchBar()">
+            <mat-icon>search</mat-icon>
+        </button>
+    </mat-toolbar-row>
+    <mat-toolbar-row class="search-bar" [ngClass]="{'showed-search-bar': !filter.hidden}">
+        <mat-icon class="search-icon">search</mat-icon>
+        <mat-form-field class="input-full-width searchable-input"[hideRequiredMarker]="false"
+            [floatLabel]="'never'">
+            <input matInput placeholder="Producto" [(ngModel)]="filter.entity.shortDescription">
+        </mat-form-field>
+        <button mat-icon-button class="search-button" aria-labelledby="Busqueda" (click)="setFilter()">
+            <mat-icon>search</mat-icon>
+        </button>
+        <button mat-icon-button aria-labelledby="Cerrar la busqueda" (click)="toggleSearchBar()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-card class="card-table">
+    <mat-card-content class="card-table-content">
+        <table mat-table class="full-width-table" matSort aria-label="Elements">
+            <ng-container matColumnDef="shortDescription">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Descipción</th>
+                <td mat-cell *matCellDef="let row">{{row.shortDescription}}</td>
+            </ng-container>
+            <ng-container matColumnDef="currentStock">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Existencias</th>
+                <td mat-cell *matCellDef="let row">{{row.currentStock}}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header></th>
+                <td mat-cell *matCellDef="let row">
+                    <mat-menu #appMenu="matMenu">
+                        <button mat-menu-item [disabled]="disable(permission.write)" (click)="showForm(row)">
+                            <mat-icon>edit</mat-icon> Ajustar existencias
+                        </button>
+                        <button mat-menu-item [disabled]="disable(permission.write)" (click)="showTransferForm(row)">
+                            <mat-icon>sync_alt</mat-icon> Traspaso
+                        </button>
+                        <button mat-menu-item [disabled]="disable(permission.access)" (click)="records(row)">
+                            <mat-icon>timeline</mat-icon> Historial de movimientos
+                        </button>
+                        <button mat-menu-item [disabled]="disable(permission.write) || row.currentStock !== 0" (click)="delete(row)">
+                            <mat-icon>delete</mat-icon> Eliminar
+                        </button>
+                    </mat-menu>
+                    <button mat-icon-button color="warn" [matMenuTriggerFor]="appMenu">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator class="sticky-paginator" #paginator [length]="dataSource?.count" [pageIndex]="filter.page"
+            [pageSize]="filter.rows" [pageSizeOptions]="[20, 50, 100, 200]" (page)="pageChangeEvent($event)"
+            showFirstLastButtons>
+        </mat-paginator>
+    </mat-card-content>
+</mat-card>

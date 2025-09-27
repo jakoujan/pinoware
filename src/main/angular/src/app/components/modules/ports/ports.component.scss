@@ -1,0 +1,24 @@
+.horizontal-list {
+    display: flex;
+    flex-direction: row;
+
+    .port-card {
+        flex: 1 1 0;
+        max-width: 410px;
+    }
+}
+
+.ports {
+    display: flex;
+    gap: 20px;
+
+    .port {
+        display: flex;
+        gap: 20px;
+        border-radius: 5px;
+        padding: 10px;
+        border: 1px solid #f6f6f6;
+        box-shadow: 4px 4px 4px 1px rgba(0, 0, 0, 0.25);
+
+    }
+}

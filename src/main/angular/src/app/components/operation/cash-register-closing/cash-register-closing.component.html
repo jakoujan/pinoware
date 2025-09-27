@@ -1,0 +1,115 @@
+<h2 mat-dialog-title>Arqueo de caja</h2>
+<div class="filters search-bar">
+    <mat-form-field class="input-full-width searchable-input">
+        <mat-label>Seleccione el dia</mat-label>
+        <input matInput [matDatepicker]="picker" [(ngModel)]="dto.date">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field class="input-full-width searchable-input">
+        <mat-select matNativeControl placeholder="Usuario" [(ngModel)]="dto.user">
+            <mat-option *ngFor="let user of users" [value]="user">
+                {{ user.name }}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+    <button mat-icon-button aria-labelledby="Busqueda" (click)="setFilter()">
+        <mat-icon>search</mat-icon>
+    </button>
+    <button mat-icon-button class="search-button" aria-labelledby="Limpar" (click)="clean()">
+        <mat-icon>cleaning_services</mat-icon>
+    </button>
+</div>
+<mat-dialog-content>
+    <p class="section">Salidas en efectivo</p>
+    <table mat-table class="full-width-table" [dataSource]="outCashRecords" aria-label="Elements">
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>Folio</th>
+            <td mat-cell *matCellDef="let row">{{ row.id | folio }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="movementDate">
+            <th mat-header-cell *matHeaderCellDef>Fecha y hora</th>
+            <td mat-cell *matCellDef="let row">{{ row.movementDate | date: 'dd/MM/YYYY HH:mm' }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="user">
+            <th mat-header-cell *matHeaderCellDef>Usuario</th>
+            <td mat-cell *matCellDef="let row">{{ row.user }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="movementType">
+            <th mat-header-cell *matHeaderCellDef>Tipo de movimiento</th>
+            <td mat-cell *matCellDef="let row">{{ row.movementType }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="paymentMethod">
+            <th mat-header-cell *matHeaderCellDef>Metodo de pago</th>
+            <td mat-cell *matCellDef="let row">{{ row.paymentMethod }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="concept">
+            <th mat-header-cell *matHeaderCellDef>Concepto</th>
+            <td mat-cell *matCellDef="let row">{{ row.concept }}</td>
+            <td mat-footer-cell *matFooterCellDef> <strong>Total</strong> </td>
+        </ng-container>
+        <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef>Importe</th>
+            <td mat-cell *matCellDef="let row">{{ row.amount | currency}}</td>
+            <td mat-footer-cell *matFooterCellDef> {{outCashAmount | currency}} </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
+    </table>
+    <p class="section">Entradas en efectivo</p>
+    <table mat-table class="full-width-table" [dataSource]="inCashRecords" aria-label="Elements">
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>Folio</th>
+            <td mat-cell *matCellDef="let row">{{ row.id | folio }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="movementDate">
+            <th mat-header-cell *matHeaderCellDef>Fecha y hora</th>
+            <td mat-cell *matCellDef="let row">{{ row.movementDate | date: 'dd/MM/YYYY HH:mm' }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="user">
+            <th mat-header-cell *matHeaderCellDef>Usuario</th>
+            <td mat-cell *matCellDef="let row">{{ row.user }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="movementType">
+            <th mat-header-cell *matHeaderCellDef>Tipo de movimiento</th>
+            <td mat-cell *matCellDef="let row">{{ row.movementType }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="paymentMethod">
+            <th mat-header-cell *matHeaderCellDef>Metodo de pago</th>
+            <td mat-cell *matCellDef="let row">{{ row.paymentMethod }}</td>
+            <td mat-footer-cell *matFooterCellDef> </td>
+        </ng-container>
+        <ng-container matColumnDef="concept">
+            <th mat-header-cell *matHeaderCellDef>Concepto</th>
+            <td mat-cell *matCellDef="let row">{{ row.concept }}</td>
+            <td mat-footer-cell *matFooterCellDef> <strong>Total</strong> </td>
+        </ng-container>
+        <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef>Importe</th>
+            <td mat-cell *matCellDef="let row">{{ row.amount | currency}}</td>
+            <td mat-footer-cell *matFooterCellDef> {{inCashAmount | currency}} </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
+    </table>
+    <p class="section">Resumen</p>
+    <p class="label">Efectivo en caja inicial <span class="data">{{ cashRegister.amount | currency}}</span> +</p>
+    <p class="label">Total entradas <span class="data">{{ inCashAmount | currency }}</span> +</p>
+    <p class="label">Total salidas <span class="data">{{ outCashAmount | currency }}</span> -</p>
+    <mat-divider></mat-divider>
+    <p class="label total">Total efectivo en caja <span class="data">{{ cashRegister.amount + inCashAmount - outCashAmount | currency}}</span></p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-flat-button color="accent" (click)="close()">Cerrar</button>
+</mat-dialog-actions>

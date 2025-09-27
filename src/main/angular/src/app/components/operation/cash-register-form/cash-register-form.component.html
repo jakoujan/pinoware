@@ -1,0 +1,28 @@
+<h2 mat-dialog-title>Apertura de caja para usuario</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" novalidate>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width input-amount">
+                    <input matInput placeholder="Ingrese el monto de apuertura" formControlName="amount" required>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.amount"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Observaciones" formControlName="observations">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.observations"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

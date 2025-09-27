@@ -1,0 +1,6 @@
+<div class="indicator-container">
+    <div *ngFor="let indicator of indicators" class="indicator">
+        <div class="name">{{ indicator.name }}</div>
+        <div class="weigth">{{ indicator.weight | number }}</div>
+    </div>
+</div>

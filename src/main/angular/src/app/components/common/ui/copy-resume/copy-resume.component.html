@@ -1,0 +1,17 @@
+<ng-container>
+    <div class="resume" *ngIf="ticket.print">
+        <div class="row">
+            <div class="col" *ngIf="ticket.copies">
+                <p class="label">Cantidad de copias</p>
+                <p class="data">{{ticket.copies}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="resume" *ngIf="!ticket.print">
+        <div class="row">
+            <div class="col">
+                <p class="label">Sin impresión de ticket</p>
+            </div>
+        </div>
+    </div>
+</ng-container>

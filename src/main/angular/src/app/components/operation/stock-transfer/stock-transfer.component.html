@@ -1,0 +1,90 @@
+<h2 mat-dialog-title>Transferencia de inventario</h2>
+<mat-dialog-content class="sep-bottom-20">
+    <form [formGroup]="form">
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-label>Producto del que se hace la transferecia</mat-label>
+                    <input matInput placeholder="Producto" formControlName="toProduct" readonly />
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Existencias actuales" formControlName="fromCurrentStock" readonly />
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Existencias actualizadas" formControlName="fromUpdatedStock"
+                        readonly />
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-label>Producto que recibe la transferecia</mat-label>
+                    <mat-select matNativeControl placeholder="Producto" formControlName="toProduct">
+                        <mat-option>
+                            <ngx-mat-select-search [formControl]="filters.product"
+                                placeholderLabel="Busqueda de productos"
+                                noEntriesFoundLabel="'No se ha encontrado un registro'">
+                            </ngx-mat-select-search>
+                        </mat-option>
+                        <mat-option *ngFor="let product of filteredProducts" [value]="product">
+                            {{ product.largeDescription }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.toProduct">
+                        </custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-label>Inventario actual</mat-label>
+                    <input matInput placeholder="Cantidad a transferir" formControlName="toCurrentStock" readonly />
+                </mat-form-field>
+            </div>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="row sep-top-20">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-label>Báscula</mat-label>
+                    <mat-select matNativeControl placeholder="Báscula" formControlName="port">
+                        <mat-option *ngFor="let port of ports" [value]="port">
+                            {{ port.description }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.port"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-label>Cantidad a transferir</mat-label>
+                    <input matInput placeholder="Cantidad a transferir" formControlName="quantity" readonly/>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.quantity"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Existencias actualizadas" formControlName="toUpdatedStock" readonly />
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="sep-right-10" (click)="close()">Cancelar</button>
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

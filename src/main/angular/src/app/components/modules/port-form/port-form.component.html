@@ -1,0 +1,145 @@
+<h2 mat-dialog-title>Datos de puerto de conexión</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" novalidate>
+
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Descripción" formControlName="description">
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.description"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-select matNativeControl placeholder="Tipo de bascula" formControlName="scaleType">
+                        <mat-option *ngFor="let type of scaleTypes" [value]="type.id">
+                            {{ type.description }}</mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.scaleType"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-select matNativeControl placeholder="Tipo" formControlName="type">
+                        <mat-option *ngFor="let type of types" [value]="type.id">
+                            {{ type.description }}</mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.type"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <section>
+                    <mat-checkbox formControlName="mtType">Formato MT</mat-checkbox>
+                </section>
+            </div>
+        </div>
+        <ng-container *ngIf="checkType(1)">
+            <form [formGroup]="serialForm">
+                <div class="row sep-top-m-15">
+                    <div class="col">
+                        <mat-form-field class="input-full-width">
+                            <input matInput placeholder="Puerto" formControlName="name">
+                            <mat-error>
+                                <custom-mat-error [control]="serialForm.controls.name"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width">
+                            <mat-select matNativeControl placeholder="Baudios" formControlName="baudrate">
+                                <mat-option *ngFor="let baudrate of baudrates" [value]="baudrate">
+                                    {{ baudrate }}</mat-option>
+                            </mat-select>
+                            <mat-error>
+                                <custom-mat-error [control]="serialForm.controls.baudrate"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width">
+                            <mat-select matNativeControl placeholder="Paridad" formControlName="parity">
+                                <mat-option *ngFor="let parity of parities" [value]="parity.id">
+                                    {{ parity.description }}</mat-option>
+                            </mat-select>
+                            <mat-error>
+                                <custom-mat-error [control]="serialForm.controls.parity"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width">
+                            <mat-select matNativeControl placeholder="Bits de datos" formControlName="databits"
+                               >
+                                <mat-option *ngFor="let databit of databits" [value]="databit">
+                                    {{ databit }}</mat-option>
+                            </mat-select>
+                            <mat-error>
+                                <custom-mat-error [control]="serialForm.controls.baudrate"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width">
+                            <mat-select matNativeControl placeholder="Bit de parada" formControlName="stopbits"
+                               >
+                                <mat-option *ngFor="let stopbit of stopbits" [value]="stopbit.id">
+                                    {{ stopbit.description }}</mat-option>
+                            </mat-select>
+                            <mat-error>
+                                <custom-mat-error [control]="serialForm.controls.stopbits"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+        </ng-container>
+        <ng-container *ngIf="checkType(2)">
+            <form [formGroup]="ethernetForm">
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width">
+                            <input matInput placeholder="Dirección IP" formControlName="ipAddress">
+                            <mat-error>
+                                <custom-mat-error [control]="ethernetForm.controls.ipAddress"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field class="input-full-width">
+                            <input matInput placeholder="Puerto" formControlName="port">
+                            <mat-error>
+                                <custom-mat-error [control]="ethernetForm.controls.port"></custom-mat-error>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+        </ng-container>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="sep-right-10" (click)="close()">Cancelar</button>
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

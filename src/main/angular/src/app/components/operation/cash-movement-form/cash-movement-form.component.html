@@ -1,0 +1,54 @@
+<h2 mat-dialog-title>Registro de movimiento de caja</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" novalidate>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-select matNativeControl placeholder="Tipo de movimiento" formControlName="movementType"
+                        [compareWith]="compare">
+                        <mat-option *ngFor="let type of types" [value]="type">{{ type.description }}</mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.movementType"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <mat-select matNativeControl placeholder="Metodo de pago" formControlName="paymentMethod"
+                        [compareWith]="compare">
+                        <mat-option *ngFor="let method of methods" [value]="method">{{ method.paymentMethod }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.paymentMethod"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Importe" formControlName="amount" required>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.amount"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <mat-form-field class="input-full-width">
+                    <input matInput placeholder="Concepto" formControlName="concept" required>
+                    <mat-error>
+                        <custom-mat-error [control]="form.controls.concept"></custom-mat-error>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="sep-right-10" (click)="close()">Cancelar</button>
+    <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">Guardar</button>
+</mat-dialog-actions>

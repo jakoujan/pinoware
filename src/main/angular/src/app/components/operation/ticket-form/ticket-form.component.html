@@ -1,0 +1,79 @@
+<mat-toolbar class="module-toolbar" role="heading">
+    <mat-toolbar-row class="module-options">
+        <mat-icon class="icon">confirmation_number</mat-icon>
+        <span>Ticket</span>
+        <span class="filler"></span>
+        <button mat-flat-button color="accent" [disabled]="form.invalid" (click)="save()">
+            Guardar ticket
+        </button>
+        <button mat-icon-button class="search-button" aria-labelledby="Cancelar" (click)="close()">
+            <mat-icon>backspace</mat-icon>
+        </button>
+    </mat-toolbar-row>
+</mat-toolbar>
+<div class="box">
+    <div class="col form">
+        <mat-card class="card">
+            <mat-card-content>
+                <form [formGroup]="form">
+                    <div class="row">
+                        <div class="col">
+                            <mat-checkbox formControlName="publicScale">Modo bascula publica</mat-checkbox>
+                        </div>
+                    </div>
+                    <div class="row sep-top-20 sep-bottom-20">
+                        <div class="col">
+                            <mat-form-field class="input-full-width" appearance="fill">
+                                <mat-label>Báscula</mat-label>
+                                <mat-select matNativeControl placeholder="Báscula" formControlName="port" required
+                                    [compareWith]="compare">
+                                    <mat-option *ngFor="let port of ports" [value]="port">
+                                        {{ port.description }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error>
+                                    <custom-mat-error [control]="form.controls.port"></custom-mat-error>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+        <mat-card class="card card-wizard" *ngIf="scaleType">
+            <ng-template [ngIf]="scaleType === 1">
+                <truck-scale-ticket [ticket]="ticket" [form]="form" [onSaveClick]="onSaveClick"
+                    (imagesEvent)="showImages($event)">
+                </truck-scale-ticket>
+            </ng-template>
+            <ng-template [ngIf]="scaleType === 2">
+                <floor-scale-ticket [ticket]="ticket" [form]="form" [onSaveClick]="onSaveClick" (imagesEvent)="showImages($event)">
+                </floor-scale-ticket>
+            </ng-template>
+        </mat-card>
+    </div>
+    <div class="col summary">
+        <mat-card class="card">
+            <mat-card-content>
+                <h3>Resumen del ticket</h3>
+                <app-ticket-resume [ticket]="ticket"></app-ticket-resume>
+                <app-weight-resume [ticket]="ticket"></app-weight-resume>
+                <app-copy-resume [ticket]="ticket"></app-copy-resume>
+            </mat-card-content>
+        </mat-card>
+        <mat-card class="card" *ngIf="images.length >= 1">
+            <mat-card-content>
+                <!--mat-carousel timings="250ms ease-in" [autoplay]="false" interval="5000" color="accent" maxWidth="100%"
+                    proportion="68" [slides]="images.length" [loop]="false" [hideArrows]="images.length <= 1"
+                    [hideIndicators]="true" [useKeyboard]="true" [useMouseWheel]="false" orientation="ltr">
+                    <mat-carousel-slide #matCarouselSlide *ngFor="let image of images; let i = index"
+                        overlayColor="#00000040" [hideOverlay]="false">
+                        <div class="image-container">
+                            <img src="data:image/png;base64,{{image.base64Code}}" alt="" class="camera-evidence">
+                        </div>
+                    </mat-carousel-slide>
+                </mat-carousel-->
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

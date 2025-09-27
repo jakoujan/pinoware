@@ -1,0 +1,17 @@
+p.section {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+p.label {
+  width: 100%;
+  text-align: right;
+  span {
+    font-weight: bold;
+  }
+}
+
+p.total {
+    margin-top: 20px;
+    font-size: 18px;
+}

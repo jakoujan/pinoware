@@ -1,0 +1,66 @@
+<ng-container>
+    <div class="resume">
+        <div class="row">
+            <div class="col" *ngIf="ticket.trailerCode">
+                <p class="label">Tipo de vehiculo</p>
+                <p class="data">{{ticket.vehicleType.description}}</p>
+            </div>
+            <div class="col" *ngIf="ticket.truckId">
+                <p class="label">Idetificación del vehiculo</p>
+                <p class="data">{{ticket.truckId}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" *ngIf="ticket.trailerCode">
+                <p class="label">Idetificación de remolque</p>
+                <p class="data">{{ticket.trailerCode}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" *ngIf="ticket.driverLicenseCode">
+                <p class="label">Id del conductor</p>
+                <p class="data">{{ticket.driverLicenseCode}}</p>
+            </div>
+            <div class="col" *ngIf="ticket.operator">
+                <p class="label">Nombre del conductor</p>
+                <p class="data">{{ticket.operator}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" *ngIf="ticket.source">
+                <p class="label">Origen</p>
+                <p class="data">{{ticket.source}}</p>
+            </div>
+            <div class="col" *ngIf="ticket.destination">
+                <p class="label">Destino</p>
+                <p class="data">{{ticket.destination}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" *ngIf="ticket.company">
+                <p class="label">Compañia</p>
+                <p class="data">{{ticket.company.name}}</p>
+            </div>
+            <div class="col" *ngIf="ticket.hauler">
+                <p class="label">Transportista</p>
+                <p class="data">{{ticket.hauler.name}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" *ngIf="ticket.purchaseOrder">
+                <p class="label">Orden de compra</p>
+                <p class="data">{{ticket.purchaseOrder}}</p>
+            </div>
+            <div class="col" *ngIf="ticket.product">
+                <p class="label">Producto</p>
+                <p class="data">{{ticket.product.shortDescription}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col" *ngIf="ticket.observation">
+                <p class="label">Observaciones</p>
+                <p class="data">{{ticket.observation}}</p>
+            </div>
+        </div>
+    </div>
+</ng-container>

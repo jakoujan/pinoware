@@ -1,0 +1,22 @@
+.movements {
+  
+}
+.movements-hide {
+  display: none;
+}
+
+.images {
+  display: none;
+  position: relative;
+  width: 100%;
+  .close-button {
+    position: absolute;
+    top: 0px;
+    right: 5px;
+    z-index: 1500;
+  }
+}
+
+.images-show {
+  display: block;
+}
