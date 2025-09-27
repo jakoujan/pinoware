@@ -10,7 +10,8 @@ import com.ispc.goliath.data.filter.CameraFilter;
 import com.ispc.slibrary.dto.Response;
 
 /**
- *
+ *8009119000
+ * 5554478080
  * @author edgar
  */
 public interface CameraModel {
